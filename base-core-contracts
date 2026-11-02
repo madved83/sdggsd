@@ -1,0 +1,21 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.26;
+
+contract BaseCoreVault {
+    address public immutable owner;
+    uint256 public coreMetric;
+    mapping(address => uint256) public lastCommitBlock;
+
+    event CoreCommitted(address indexed sender, uint256 newValue, uint256 timestamp);
+
+    constructor(uint256 _initialMetric) {
+        owner = msg.sender;
+        coreMetric = _initialMetric;
+    }
+
+    function commitBaseCore(uint256 _val) external {
+        coreMetric = _val;
+        lastCommitBlock[msg.sender] = block.number;
+        emit CoreCommitted(msg.sender, _val, block.timestamp);
+    }
+}
